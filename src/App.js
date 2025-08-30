@@ -1,24 +1,36 @@
-import logo from './logo.svg';
+import React, { useState } from 'react';
+import { BrowserRouter as Router } from 'react-router-dom';
+import Navigation from './components/Navigation';
+import LeftPanel from './components/LeftPanel';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap-icons/font/bootstrap-icons.css';
 import './App.css';
+import MainContent from './components/MainContent';
+import ChatBot from './components/ChatBot';
 
 function App() {
+  const [src, setSrc] = useState("https://www.wikipedia.org");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div className="App">
+        <>
+          <Navigation />
+          {/* Left panel */}
+          <div className="col-lg-3 left-panel ps-3">
+            <div className="col-lg-12 chatbot-embedded-box">
+              <ChatBot />
+              <LeftPanel onSelect={setSrc} />
+            </div>
+          </div>
+
+          {/* Main content */}
+          <div className="col-lg-9 main-content ps-3">
+             <MainContent src={src} />
+          </div>
+        </>
+      </div>
+    </Router>
   );
 }
 
