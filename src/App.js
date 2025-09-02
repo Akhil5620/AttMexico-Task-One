@@ -19,8 +19,9 @@ function App() {
           {/* Left panel */}
           <div className="col-lg-3 left-panel ps-3">
             <div className="col-lg-12 chatbot-embedded-box">
-              <ChatBot />
-              <LeftPanel onSelect={setSrc} />
+              <ChatBot>
+                <LeftPanel onSelect={setSrc} />
+              </ChatBot>
             </div>
           </div>
 

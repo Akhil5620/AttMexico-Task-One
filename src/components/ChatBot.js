@@ -1,5 +1,6 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, Children } from 'react';
 import './ChatBot.css';
+
 
 // Simple chat message component
 const ChatMessage = ({ message, isAgent }) => {
@@ -51,10 +52,11 @@ const ChatInput = ({ onSendMessage, disabled }) => {
 // Main ChatBot component
 const ChatBot = ({ 
   agentName = "Assistant",
-  welcomeMessage = "Hello! How can I help you today?",
+  welcomeMessage = "Hello! Please select from the options below",
   float = false,
   onMessageSent,
-  className = ""
+  className = "",
+  children
 }) => {
   const [isOpen, setIsOpen] = useState(!float);
   const [messages, setMessages] = useState([]);
@@ -209,6 +211,11 @@ const ChatBot = ({
           )}
           <div ref={messagesEndRef} />
         </div>
+       {children && (
+       <div className="chatbot-children">
+        {children}
+       </div>
+      )}
         <ChatInput 
           onSendMessage={handleSendMessage}
           disabled={isTyping}
